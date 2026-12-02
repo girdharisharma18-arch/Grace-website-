@@ -1,29 +1,150 @@
 <!doctype html>
-<html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Grace Imitation Jewellery</title><meta name="description" content="Grace Imitation Jewellery — artificial jewellery and premium ladies purses">
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grace Imitation Jewellery</title>
+<meta name="description" content="Grace Imitation Jewellery — artificial jewellery and premium ladies purses">
 <style>
-:root{--gold:#c6a45a;--ink:#171511;--cream:#f7f3e9;--white:#fff;--muted:#786f61}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}header{background:var(--ink);color:white;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:3}header .brand{display:flex;align-items:center;gap:12px;font-weight:bold;font-size:20px;color:var(--gold)}header img{max-height:55px;max-width:90px;object-fit:contain}.btn{border:0;padding:10px 14px;background:var(--gold);color:#181511;font-weight:bold;border-radius:5px;cursor:pointer}.btn.dark{background:var(--ink);color:white}.btn.light{background:#e8dfca}.hero{padding:40px 5%;background:linear-gradient(120deg,#171511,#3c3020);color:white;text-align:center}.hero h1{font-family:Georgia,serif;color:var(--gold);font-size:clamp(28px,5vw,54px);margin:8px}.hero p{color:#f0e6d2}.wrap{max-width:1200px;margin:auto;padding:24px 16px}.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.controls input,.controls select,input,textarea,select{padding:10px;border:1px solid #c9c0ae;border-radius:5px;background:white;min-width:0}.controls input{flex:1;min-width:160px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.card{background:white;border:1px solid #e2dacb;border-radius:9px;overflow:hidden}.card img{width:100%;height:240px;object-fit:cover;background:#eee}.card .pad{padding:14px}.price{font-weight:bold;color:#9b762c}.old{text-decoration:line-through;color:#888;margin-left:8px}.tag{font-size:12px;color:var(--muted)}footer{background:var(--ink);color:#eee;padding:30px;text-align:center}dialog{width:min(95vw,850px);max-height:90vh;overflow:auto;border:0;border-radius:10px;padding:20px;box-shadow:0 10px 50px #0005}dialog::backdrop{background:#0008}.adminnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.adminnav button{padding:9px;border:1px solid #ccc;background:#f5f1e8;border-radius:5px;cursor:pointer}.adminnav button.active{background:var(--gold)}.adminpanel{display:none}.adminpanel.active{display:block}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}.formgrid label{display:flex;flex-direction:column;gap:5px}.notice{background:#fff4d8;padding:12px;border-radius:6px;margin:12px 0}.cartline{display:flex;justify-content:space-between;gap:8px;padding:8px;border-bottom:1px solid #ddd}.hidden{display:none}@media(max-width:600px){header{flex-wrap:wrap}header .brand{font-size:16px}.hero{padding:28px 12px}.card img{height:210px}}
-</style></head><body>
-<header><div class="brand"><img id="logo" alt="Grace logo" class="hidden"><span id="brandname">Grace Imitation Jewellery</span></div><div><button class="btn" onclick="showCart()">Cart (<span id="cartCount">0</span>)</button> <button class="btn light" onclick="openAdmin()">Admin</button></div></header>
-<section class="hero" id="hero"><h1 id="heroTitle">Grace Imitation Jewellery</h1><p id="heroText">Elegance • Style • Grace</p><button class="btn" onclick="document.getElementById('catalog').scrollIntoView()">Shop Collection</button></section>
-<main class="wrap" id="catalog"><h2>Our Collection</h2><div class="controls"><input id="search" placeholder="Search jewellery or purse…" oninput="render()"><select id="category" onchange="render()"><option value="">All Categories</option></select><select id="sort" onchange="render()"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="new">Newest</option></select></div><div class="grid" id="products"></div></main>
-<footer><h3 id="footerName">Grace Imitation Jewellery</h3><p id="address">P. No. 217, Gali No. 19, Hanuwant B Road, BJS Colony, Jodhpur 342006</p><p>Phone: <a style="color:#d8bc7a" href="tel:9079394754">9079394754</a> · Instagram: <a style="color:#d8bc7a" href="https://instagram.com/grace_creation_bjs">grace_creation_bjs</a></p><p>UPI: girdharisharma185@ybl</p></footer>
-<dialog id="admin"><div id="adminLogin"><h2>Secure Admin Login</h2><p class="notice">केवल Firebase में बनाए गए Admin ईमेल और पासवर्ड से लॉगिन करें। वेबसाइट पर कोई सार्वजनिक Sign-up या password-change विकल्प नहीं है।</p><div class="formgrid"><label>Admin email<input id="adminEmail" type="email" autocomplete="username"></label><label>Password<input id="adminPassword" type="password" autocomplete="current-password"></label></div><p><button class="btn" onclick="login()">Login</button> <button class="btn light" onclick="closeAdmin()">Close</button></p><p id="loginError" role="alert"></p></div>
-<div id="adminMain" class="hidden"><div class="row"><h2>Admin Dashboard</h2><button class="btn light" onclick="logout()">Logout</button><button class="btn light" onclick="closeAdmin()">Close</button></div><div class="adminnav" id="tabs"></div>
-<div class="adminpanel active" id="p-dashboard"><h3>Dashboard</h3><div class="row"><div class="notice">Products: <b id="statProducts">0</b></div><div class="notice">Orders: <b id="statOrders">0</b></div></div><p>Products और orders Firebase पर सभी visitors/devices के लिए sync होते हैं।</p></div>
-<div class="adminpanel" id="p-products"><h3>Products — Add/Edit/Delete</h3><form id="productForm" onsubmit="saveProduct(event)"><input type="hidden" id="editId"><div class="formgrid"><label>Name<input id="prodName" required></label><label>Category<input id="prodCat" placeholder="Jewellery / Ladies Purse" required></label><label>Price (₹)<input id="prodPrice" type="number" min="0" required></label><label>Sale price (₹)<input id="prodSale" type="number" min="0"></label><label>Stock<input id="prodStock" type="number" value="1"></label><label>Image URL<input id="prodImg" placeholder="https://…"></label><label>Upload image<input id="prodFile" type="file" accept="image/*"></label><label>Description<textarea id="prodDesc"></textarea></label></div><button class="btn" type="submit">Save Product</button> <button class="btn light" type="button" onclick="resetProduct()">Clear</button></form><hr><div id="adminProducts"></div></div>
-<div class="adminpanel" id="p-orders"><h3>Orders</h3><div id="orders"></div></div>
-<div class="adminpanel" id="p-brand"><h3>Brand, Logo & Banner</h3><div class="formgrid"><label>Store title<input id="storeTitle"></label><label>Hero title<input id="bannerTitle"></label><label>Hero text<input id="bannerText"></label><label>Logo URL<input id="logoUrl"></label><label>Upload logo<input id="logoFile" type="file" accept="image/*"></label><label>Banner image URL<input id="bannerUrl"></label></div><button class="btn" onclick="saveBrand()">Save Brand Settings</button></div>
-<div class="adminpanel" id="p-settings"><h3>Settings & Password</h3><div class="formgrid"><label>UPI ID<input id="upi"></label><label>Phone<input id="phone"></label><label>Address<textarea id="storeAddress"></textarea></label><label>Change admin password (current session)<input id="newPassword" type="password" minlength="6" placeholder="At least 6 characters"></label></div><button class="btn" onclick="saveSettings()">Save Settings</button> <button class="btn dark" onclick="changePassword()">Change Password</button></div>
-</div></dialog>
-<dialog id="cartdlg"><h2>Your Cart</h2><div id="cart"></div><h3>Checkout</h3><div class="formgrid"><label>Name<input id="custName" required></label><label>Phone<input id="custPhone" required></label><label>Address<textarea id="custAddress" required></textarea></label></div><p>Payment: UPI <b id="upiShow">girdharisharma185@ybl</b> / Cash or manual payment.</p><button class="btn" onclick="checkout()">Place order & WhatsApp</button> <button class="btn light" onclick="closeCart()">Close</button></dialog>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, updatePassword } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, deleteDoc, addDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+:root{--gold:#c6a45a;--ink:#171511;--cream:#f7f3e9;--white:#fff;--muted:#786f61}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+header{background:var(--ink);color:#fff;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:3}
+header .brand{display:flex;align-items:center;gap:12px;font-weight:bold;font-size:20px;color:var(--gold)}
+header img{max-height:55px;max-width:90px;object-fit:contain}
+.btn{border:0;padding:10px 14px;background:var(--gold);color:#181511;font-weight:bold;border-radius:5px;cursor:pointer}
+.btn.dark{background:var(--ink);color:#fff}.btn.light{background:#e8dfca}
+.hero{padding:40px 5%;background:linear-gradient(120deg,#171511,#3c3020);color:#fff;text-align:center}
+.hero h1{font-family:Georgia,serif;color:var(--gold);font-size:clamp(28px,5vw,54px);margin:8px}
+.hero p{color:#f0e6d2}.wrap{max-width:1200px;margin:auto;padding:24px 16px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.controls input,.controls select,input,textarea,select{padding:10px;border:1px solid #c9c0ae;border-radius:5px;background:#fff;min-width:0}
+.controls input{flex:1;min-width:160px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e2dacb;border-radius:9px;overflow:hidden}
+.card img{width:100%;height:240px;object-fit:cover;background:#eee}
+.card .pad{padding:14px}.price{font-weight:bold;color:#9b762c}
+.old{text-decoration:line-through;color:#888;margin-left:8px}.tag{font-size:12px;color:var(--muted)}
+footer{background:var(--ink);color:#eee;padding:30px;text-align:center}
+dialog{width:min(95vw,850px);max-height:90vh;overflow:auto;border:0;border-radius:10px;padding:20px;box-shadow:0 10px 50px #0005}
+dialog::backdrop{background:#0008}.adminnav{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.adminnav button{padding:9px;border:1px solid #ccc;background:#f5f1e8;border-radius:5px;cursor:pointer}
+.adminnav button.active{background:var(--gold)}.adminpanel{display:none}.adminpanel.active{display:block}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.formgrid label{display:flex;flex-direction:column;gap:5px}
+.notice{background:#fff4d8;padding:12px;border-radius:6px;margin:12px 0}
+.cartline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px;border-bottom:1px solid #ddd}
+.hidden{display:none}
+@media(max-width:600px){header{flex-wrap:wrap}header .brand{font-size:16px}.hero{padding:28px 12px}.card img{height:210px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img id="logo" alt="Grace logo" class="hidden"><span id="brandname">Grace Imitation Jewellery</span></div>
+  <div><button class="btn" onclick="showCart()">Cart (<span id="cartCount">0</span>)</button> <button class="btn light" onclick="openAdmin()">Admin</button></div>
+</header>
+<section class="hero" id="hero">
+  <h1 id="heroTitle">Grace Imitation Jewellery</h1><p id="heroText">Elegance • Style • Grace</p>
+  <button class="btn" onclick="document.getElementById('catalog').scrollIntoView()">Shop Collection</button>
+</section>
+<main class="wrap" id="catalog">
+  <h2>Our Collection</h2>
+  <div class="controls">
+    <input id="search" placeholder="Search jewellery or purse…" oninput="render()">
+    <select id="category" onchange="render()"><option value="">All Categories</option></select>
+    <select id="sort" onchange="render()"><option value="featured">Featured</option><option value="low">Price: Low to High</option><option value="high">Price: High to Low</option><option value="new">Newest</option></select>
+  </div>
+  <div class="grid" id="products"><p>Loading products…</p></div>
+</main>
+<footer>
+  <h3 id="footerName">Grace Imitation Jewellery</h3>
+  <p id="address">P. No. 217, Gali No. 19, Hanuwant B Road, BJS Colony, Jodhpur 342006</p>
+  <p>Phone: <a style="color:#d8bc7a" href="tel:9079394754">9079394754</a> · Instagram: <a style="color:#d8bc7a" href="https://instagram.com/grace_creation_bjs">grace_creation_bjs</a></p>
+  <p>UPI: <span id="footerUpi">girdharisharma185@ybl</span></p>
+</footer>
 
-// Firebase Console > Project settings > Your apps > SDK setup > Config से values भरें।
+<dialog id="admin">
+  <div id="adminLogin">
+    <h2>Secure Admin Login</h2>
+    <p class="notice">केवल Firebase Authentication में बनाए गए अधिकृत Admin ईमेल और पासवर्ड से लॉगिन करें। सार्वजनिक Sign-up उपलब्ध नहीं है।</p>
+    <div class="formgrid">
+      <label>Admin email<input id="adminEmail" type="email" autocomplete="username"></label>
+      <label>Password<input id="adminPassword" type="password" autocomplete="current-password"></label>
+    </div>
+    <p><button class="btn" onclick="login()">Login</button> <button class="btn light" onclick="closeAdmin()">Close</button></p>
+    <p id="loginError" role="alert"></p>
+  </div>
+  <div id="adminMain" class="hidden">
+    <div class="row"><h2>Admin Dashboard</h2><button class="btn light" onclick="logout()">Logout</button><button class="btn light" onclick="closeAdmin()">Close</button></div>
+    <div class="adminnav" id="tabs"></div>
+    <div class="adminpanel active" id="p-dashboard">
+      <h3>Dashboard</h3>
+      <div class="row"><div class="notice">Products: <b id="statProducts">0</b></div><div class="notice">Orders: <b id="statOrders">0</b></div></div>
+      <p>Products और orders Firebase पर सभी visitors/devices के लिए sync होते हैं।</p>
+    </div>
+    <div class="adminpanel" id="p-products">
+      <h3>Products — Add / Edit / Delete</h3>
+      <form id="productForm" onsubmit="saveProduct(event)">
+        <input type="hidden" id="editId">
+        <div class="formgrid">
+          <label>Name<input id="prodName" required></label>
+          <label>Category<input id="prodCat" placeholder="Jewellery / Ladies Purse" required></label>
+          <label>Price (₹)<input id="prodPrice" type="number" min="0" required></label>
+          <label>Sale price (₹)<input id="prodSale" type="number" min="0"></label>
+          <label>Stock<input id="prodStock" type="number" min="0" value="1"></label>
+          <label>Image URL<input id="prodImg" placeholder="https://…"></label>
+          <label>Upload image<input id="prodFile" type="file" accept="image/*"></label>
+          <label>Description<textarea id="prodDesc"></textarea></label>
+        </div>
+        <p><button class="btn" type="submit">Save Product</button> <button class="btn light" type="button" onclick="resetProduct()">Clear</button></p>
+      </form>
+      <hr><div id="adminProducts"></div>
+    </div>
+    <div class="adminpanel" id="p-orders"><h3>Orders</h3><div id="orders"></div></div>
+    <div class="adminpanel" id="p-brand">
+      <h3>Brand, Logo & Banner</h3>
+      <div class="formgrid">
+        <label>Store title<input id="storeTitle"></label>
+        <label>Hero title<input id="bannerTitle"></label>
+        <label>Hero text<input id="bannerText"></label>
+        <label>Logo URL<input id="logoUrl"></label>
+        <label>Upload logo<input id="logoFile" type="file" accept="image/*"></label>
+        <label>Banner image URL<input id="bannerUrl"></label>
+        <label>Upload banner<input id="bannerFile" type="file" accept="image/*"></label>
+      </div>
+      <p><button class="btn" onclick="saveBrand()">Save Brand Settings</button></p>
+    </div>
+    <div class="adminpanel" id="p-settings">
+      <h3>Settings & Password</h3>
+      <div class="formgrid">
+        <label>UPI ID<input id="upi"></label>
+        <label>Phone<input id="phone"></label>
+        <label>Address<textarea id="storeAddress"></textarea></label>
+        <label>New admin password<input id="newPassword" type="password" minlength="6" placeholder="At least 6 characters"></label>
+      </div>
+      <p><button class="btn" onclick="saveSettings()">Save Settings</button> <button class="btn dark" onclick="changePassword()">Change Password</button></p>
+      <p class="tag">Password बदलने के लिए Admin का Firebase में लॉगिन होना जरूरी है।</p>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="cartdlg">
+  <h2>Your Cart</h2><div id="cart"></div><h3>Checkout</h3>
+  <div class="formgrid">
+    <label>Name<input id="custName" required></label>
+    <label>Phone<input id="custPhone" required></label>
+    <label>Address<textarea id="custAddress" required></textarea></label>
+  </div>
+  <p>Payment: UPI <b id="upiShow">girdharisharma185@ybl</b> / Cash or manual payment.</p>
+  <button class="btn" onclick="checkout()">Place order & WhatsApp</button> <button class="btn light" onclick="closeCart()">Close</button>
+</dialog>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,updatePassword} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,collection,doc,getDoc,setDoc,deleteDoc,addDoc,query,orderBy,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+
 const firebaseConfig = {
   apiKey: "AIzaSyD5ENu9vwalGY72kNOQOEenZpJGVAi07us",
   authDomain: "grace-imitation-jewellery.firebaseapp.com",
@@ -32,55 +153,193 @@ const firebaseConfig = {
   messagingSenderId: "1014829264450",
   appId: "1:1014829264450:web:b00f7254d4bc59c00dc7db",
   measurementId: "G-K0SZN2VEKS"
-  apiKey: "AIzaSyD5ENu9vwalGY72kNOQOEenZpJGVAi07us",
-  authDomain: "grace-imitation-jewellery.firebaseapp.com",
-  projectId: "grace-imitation-jewellery",
-  storageBucket: "grace-imitation-jewellery.firebasestorage.app",
-  messagingSenderId: "1014829264450",
-  appId: "1:1014829264450:web:b00f7254d4bc59c00dc7db",
-  measurementId: "G-K0SZN2VEKS"
 };
-};
-// Firebase Authentication में बने एकमात्र admin का UID नीचे वही रखें जो Firestore/Storage rules में है।
 const ADMIN_UID = "6z2GLAzWv9RXwDjxhrrIaM36lHy1";
-const app=initializeApp(firebaseConfig), auth=getAuth(app), db=getFirestore(app), storage=getStorage(app);
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+const storage=getStorage(app);
 const $=id=>document.getElementById(id);
-let products=[], orders=[], settings={title:'Grace Imitation Jewellery',heroTitle:'Grace Imitation Jewellery',heroText:'Elegance • Style • Grace',logo:'',banner:'',upi:'girdharisharma185@ybl',phone:'9079394754',address:'P. No. 217, Gali No. 19, Hanuwant B Road, BJS Colony, Jodhpur 342006'}, cart=[];
-let isAdmin=false, stopProducts=null, stopOrders=null;
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function money(p){return Number(p.sale||p.price||0)}
-function applyBrand(){ $('brandname').textContent=settings.title;$('footerName').textContent=settings.title;$('heroTitle').textContent=settings.heroTitle;$('heroText').textContent=settings.heroText;$('address').textContent=settings.address;$('upiShow').textContent=settings.upi;let l=$('logo');if(settings.logo){l.src=settings.logo;l.classList.remove('hidden')}else l.classList.add('hidden');if(settings.banner){$('hero').style.backgroundImage=`linear-gradient(#171511bb,#171511bb),url("${settings.banner}")`;$('hero').style.backgroundSize='cover';$('hero').style.backgroundPosition='center'}}
-function render(){applyBrand();let cats=[...new Set(products.map(p=>p.cat).filter(Boolean))], sel=$('category'), old=sel.value;sel.innerHTML='<option value="">All Categories</option>'+cats.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');sel.value=cats.includes(old)?old:'';let q=$('search').value.toLowerCase(),cat=sel.value,list=products.filter(p=>(!cat||p.cat===cat)&&(!q||(p.name+' '+(p.desc||'')+' '+p.cat).toLowerCase().includes(q)));let sort=$('sort').value;if(sort==='low')list.sort((a,b)=>money(a)-money(b));if(sort==='high')list.sort((a,b)=>money(b)-money(a));if(sort==='new')list.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));$('products').innerHTML=list.map(p=>`<div class="card"><img src="${esc(p.img||'https://placehold.co/600x600?text=Grace+Jewellery')}" alt="${esc(p.name)}"><div class="pad"><div class="tag">${esc(p.cat)} · Stock ${Number(p.stock||0)}</div><h3>${esc(p.name)}</h3><p>${esc(p.desc||'')}</p><div class="price">₹${money(p)}${p.sale?`<span class="old">₹${p.price}</span>`:''}</div><button class="btn" onclick="addCart('${p.id}')">Add to Cart</button></div></div>`).join('')||'<p>No products yet.</p>';$('cartCount').textContent=cart.reduce((a,b)=>a+b.qty,0)}
-function requireAdmin(){if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)throw new Error('Admin permission required')}
-function subscribe(){if(stopProducts)stopProducts();stopProducts=onSnapshot(collection(db,'products'),snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()}));render();if(isAdmin)adminRender()},err=>console.error(err));}
-function loadOrders(){if(!isAdmin)return;if(stopOrders)stopOrders();stopOrders=onSnapshot(query(collection(db,'orders'),orderBy('createdAt','desc')),snap=>{orders=snap.docs.map(d=>({id:d.id,...d.data()}));$('statOrders').textContent=orders.length;renderOrders()},err=>console.error(err))}
-function openAdmin(){$('admin').showModal();$('adminLogin').classList.remove('hidden');$('adminMain').classList.add('hidden');$('loginError').textContent=''}
-function closeAdmin(){$('admin').close()}
-async function login(){ $('loginError').textContent='';try{let cred=await signInWithEmailAndPassword(auth,$('adminEmail').value.trim(),$('adminPassword').value);if(cred.user.uid!==ADMIN_UID){await signOut(auth);throw new Error('यह account अधिकृत Admin नहीं है।')}showAdmin()}catch(e){$('loginError').textContent='Login failed: '+(e.code||e.message)}}
-function showAdmin(){isAdmin=true;$('adminLogin').classList.add('hidden');$('adminMain').classList.remove('hidden');adminRender();loadOrders()}
-async function logout(){if(stopOrders)stopOrders();stopOrders=null;isAdmin=false;await signOut(auth);$('adminMain').classList.add('hidden');$('adminLogin').classList.remove('hidden')}
-onAuthStateChanged(auth,user=>{if(user&&user.uid===ADMIN_UID){showAdmin()}else{isAdmin=false;$('adminMain').classList.add('hidden');if(user)signOut(auth).catch(console.error)}});
-const tabNames={dashboard:'Dashboard',products:'Products',orders:'Orders',brand:'Logo & Design',settings:'Settings'};
-function tabs(){$('tabs').innerHTML=Object.entries(tabNames).map(([k,v])=>`<button onclick="tab('${k}')" id="t-${k}">${v}</button>`).join('')}
-function tab(k){document.querySelectorAll('.adminpanel').forEach(x=>x.classList.remove('active'));$('p-'+k).classList.add('active');document.querySelectorAll('.adminnav button').forEach(x=>x.classList.remove('active'));$('t-'+k).classList.add('active')}
-function adminRender(){if(!isAdmin)return;tabs();$('statProducts').textContent=products.length;$('adminProducts').innerHTML=products.map(p=>`<div class="cartline"><span><b>${esc(p.name)}</b> · ₹${money(p)} · stock ${p.stock}</span><button onclick="editProduct('${p.id}')">Edit</button><button onclick="delProduct('${p.id}')">Delete</button></div>`).join('');$('storeTitle').value=settings.title;$('bannerTitle').value=settings.heroTitle;$('bannerText').value=settings.heroText;$('logoUrl').value=settings.logo;$('bannerUrl').value=settings.banner;$('upi').value=settings.upi;$('phone').value=settings.phone;$('storeAddress').value=settings.address}
-function renderOrders(){$('orders').innerHTML=orders.map(o=>`<div class="card pad"><b>${esc(o.id)} · ${esc(o.name)}</b><p>${esc(o.phone)} · ${esc(o.address)}</p><p>${(o.items||[]).map(x=>esc(x.name)+' × '+x.qty+' = ₹'+x.amount).join('<br>')}<br>Total ₹${o.total}</p><select onchange="orderStatus('${o.id}',this.value)">${['Pending','Confirmed','Shipped','Delivered','Cancelled'].map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></div>`).join('')||'No orders'}
-async function saveProduct(e){e.preventDefault();try{requireAdmin();let id=$('editId').value||('P'+Date.now()),img=$('prodImg').value.trim(),f=$('prodFile').files[0];if(f){let r=ref(storage,'products/'+id+'/'+Date.now()+'_'+f.name.replace(/[^a-zA-Z0-9._-]/g,'_'));await uploadBytes(r,f);img=await getDownloadURL(r)}let p={name:$('prodName').value.trim(),cat:$('prodCat').value.trim(),price:Number($('prodPrice').value),sale:$('prodSale').value?Number($('prodSale').value):null,stock:Number($('prodStock').value||0),img,desc:$('prodDesc').value.trim(),updatedAt:serverTimestamp()};if(!p.name||!p.cat)throw new Error('Name और category भरें');if(!$('editId').value)p.createdAt=serverTimestamp();await setDoc(doc(db,'products',id),p,{merge:true});resetProduct();alert('Product सभी visitors के लिए publish हो गया।')}catch(e){alert('Save failed: '+e.message)}}
-function editProduct(id){let p=products.find(x=>x.id===id);if(!p)return;$('editId').value=p.id;$('prodName').value=p.name;$('prodCat').value=p.cat;$('prodPrice').value=p.price;$('prodSale').value=p.sale||'';$('prodStock').value=p.stock;$('prodImg').value=p.img||'';$('prodDesc').value=p.desc||'';tab('products');$('productForm').scrollIntoView()}
-async function delProduct(id){if(!confirm('Delete this product for everyone?'))return;try{requireAdmin();await deleteDoc(doc(db,'products',id))}catch(e){alert(e.message)}}
-function resetProduct(){$('productForm').reset();$('editId').value='';$('prodStock').value=1}
-async function orderStatus(id,status){try{requireAdmin();await setDoc(doc(db,'orders',id),{status},{merge:true})}catch(e){alert(e.message)}}
-async function saveBrand(){try{requireAdmin();let s={...settings,title:$('storeTitle').value,heroTitle:$('bannerTitle').value,heroText:$('bannerText').value,logo:$('logoUrl').value,banner:$('bannerUrl').value};let lf=$('logoFile').files[0];if(lf){let r=ref(storage,'brand/logo_'+Date.now());await uploadBytes(r,lf);s.logo=await getDownloadURL(r)}await setDoc(doc(db,'site','settings'),s);settings=s;render();alert('Brand settings saved')}catch(e){alert(e.message)}}
-async function saveSettings(){try{requireAdmin();settings={...settings,upi:$('upi').value,phone:$('phone').value,address:$('storeAddress').value};await setDoc(doc(db,'site','settings'),settings);render();alert('Settings saved')}catch(e){alert(e.message)}}
-async function changePassword(){try{requireAdmin();let p=$('newPassword').value;if(p.length<6)throw new Error('Password कम से कम 6 characters का हो');await updatePassword(auth.currentUser,p);$('newPassword').value='';alert('Password changed. अगली बार नए password से login करें।')}catch(e){alert('Password change failed: '+e.message+' (कभी-कभी Firebase दोबारा login मांगता है)')}}
-function addCart(id){let p=products.find(x=>x.id===id);if(!p)return;let c=cart.find(x=>x.id===id);if(c)c.qty++;else cart.push({id,qty:1});render();alert('Added to cart')}
-function showCart(){$('cart').innerHTML=cart.map(x=>{let p=products.find(y=>y.id===x.id);return p?`<div class="cartline">${esc(p.name)} × ${x.qty} <b>₹${money(p)*x.qty}</b><button onclick="removeCart('${x.id}')">Remove</button></div>`:''}).join('')||'Cart is empty';$('cartdlg').showModal()}
-function removeCart(id){cart=cart.filter(x=>x.id!==id);showCart();render()}
-function closeCart(){$('cartdlg').close()}
-async function checkout(){if(!cart.length)return alert('Cart is empty');let n=$('custName').value.trim(),ph=$('custPhone').value.trim(),ad=$('custAddress').value.trim();if(!n||!ph||!ad)return alert('Please fill customer details');let items=cart.map(x=>{let p=products.find(y=>y.id===x.id);return {name:p?.name||'Item',qty:x.qty,amount:money(p)*x.qty}}),total=items.reduce((a,x)=>a+x.amount,0);try{let order={name:n,phone:ph,address:ad,items,total,status:'Pending',createdAt:serverTimestamp()};let d=await addDoc(collection(db,'orders'),order);cart=[];render();closeCart();let msg=`Grace Imitation Jewellery Order\n${d.id}\n${items.map(x=>`${x.name} x ${x.qty} = ₹${x.amount}`).join('\n')}\nTotal: ₹${total}\nName: ${n}\nPhone: ${ph}\nAddress: ${ad}`;window.open('https://wa.me/'+settings.phone.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank');alert('Order submitted.')}catch(e){alert('Order failed: '+e.message)}}
-async function loadSettings(){try{let d=await getDoc(doc(db,'site','settings'));if(d.exists())settings={...settings,...d.data()};render()}catch(e){console.error(e)}}
+
+let products=[],orders=[],cart=[],isAdmin=false,stopProducts=null,stopOrders=null;
+let settings={title:"Grace Imitation Jewellery",heroTitle:"Grace Imitation Jewellery",heroText:"Elegance • Style • Grace",logo:"",banner:"",upi:"girdharisharma185@ybl",phone:"9079394754",address:"P. No. 217, Gali No. 19, Hanuwant B Road, BJS Colony, Jodhpur 342006"};
+
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function money(p){return Number(p.sale||p.price||0);}
+function requireAdmin(){if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)throw new Error("Admin permission required");}
+function applyBrand(){
+  $("brandname").textContent=settings.title;$("footerName").textContent=settings.title;
+  $("heroTitle").textContent=settings.heroTitle;$("heroText").textContent=settings.heroText;
+  $("address").textContent=settings.address;$("upiShow").textContent=settings.upi;$("footerUpi").textContent=settings.upi;
+  const logo=$("logo");
+  if(settings.logo){logo.src=settings.logo;logo.classList.remove("hidden");}else{logo.removeAttribute("src");logo.classList.add("hidden");}
+  $("hero").style.backgroundImage=settings.banner?`linear-gradient(#171511bb,#171511bb),url("${settings.banner}")`:"linear-gradient(120deg,#171511,#3c3020)";
+  $("hero").style.backgroundSize="cover";$("hero").style.backgroundPosition="center";
+}
+function render(){
+  applyBrand();
+  const categories=[...new Set(products.map(p=>p.cat).filter(Boolean))];
+  const select=$("category"),old=select.value;
+  select.innerHTML='<option value="">All Categories</option>'+categories.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");
+  select.value=categories.includes(old)?old:"";
+  const term=$("search").value.toLowerCase(),cat=select.value;
+  let list=products.filter(p=>(!cat||p.cat===cat)&&(!term||(p.name+" "+(p.desc||"")+" "+p.cat).toLowerCase().includes(term)));
+  const sort=$("sort").value;
+  if(sort==="low")list.sort((a,b)=>money(a)-money(b));
+  if(sort==="high")list.sort((a,b)=>money(b)-money(a));
+  if(sort==="new")list.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+  $("products").innerHTML=list.map(p=>`<div class="card"><img src="${esc(p.img||"https://placehold.co/600x600?text=Grace+Jewellery")}" alt="${esc(p.name)}"><div class="pad"><div class="tag">${esc(p.cat)} · Stock ${Number(p.stock||0)}</div><h3>${esc(p.name)}</h3><p>${esc(p.desc||"")}</p><div class="price">₹${money(p)}${p.sale!==null&&p.sale!==undefined&&p.sale!==""?`<span class="old">₹${Number(p.price||0)}</span>`:""}</div><button class="btn" onclick="addCart('${esc(p.id)}')">Add to Cart</button></div></div>`).join("")||"<p>No products yet. Please visit again soon.</p>";
+  $("cartCount").textContent=cart.reduce((n,x)=>n+x.qty,0);
+}
+function subscribeProducts(){
+  if(stopProducts)stopProducts();
+  stopProducts=onSnapshot(collection(db,"products"),snap=>{
+    products=snap.docs.map(d=>({id:d.id,...d.data()}));render();if(isAdmin)adminRender();
+  },err=>{$("products").innerHTML="<p>Products load नहीं हुए: "+esc(err.message)+"</p>";});
+}
+async function loadSettings(){
+  try{const snap=await getDoc(doc(db,"site","settings"));if(snap.exists())settings={...settings,...snap.data()};render();}
+  catch(e){console.error("Settings load error",e);}
+}
+function openAdmin(){$("admin").showModal();$("adminLogin").classList.remove("hidden");$("adminMain").classList.add("hidden");$("loginError").textContent="";}
+function closeAdmin(){$("admin").close();}
+async function login(){
+  $("loginError").textContent="";
+  try{
+    const credential=await signInWithEmailAndPassword(auth,$("adminEmail").value.trim(),$("adminPassword").value);
+    if(credential.user.uid!==ADMIN_UID){await signOut(auth);throw new Error("यह Firebase account अधिकृत Admin नहीं है।");}
+    showAdmin();
+  }catch(e){$("loginError").textContent="Login failed: "+(e.code||e.message);}
+}
+function showAdmin(){
+  if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID)return;
+  isAdmin=true;$("adminLogin").classList.add("hidden");$("adminMain").classList.remove("hidden");
+  adminRender();loadOrders();
+}
+async function logout(){
+  if(stopOrders){stopOrders();stopOrders=null;}
+  isAdmin=false;orders=[];await signOut(auth);
+  $("adminMain").classList.add("hidden");$("adminLogin").classList.remove("hidden");
+}
+onAuthStateChanged(auth,user=>{
+  if(user&&user.uid===ADMIN_UID){showAdmin();}
+  else{
+    isAdmin=false;if(stopOrders){stopOrders();stopOrders=null;}
+    $("adminMain").classList.add("hidden");
+    if(user)signOut(auth).catch(console.error);
+  }
+});
+const tabNames={dashboard:"Dashboard",products:"Products",orders:"Orders",brand:"Logo & Design",settings:"Settings"};
+function tabs(){
+  $("tabs").innerHTML=Object.entries(tabNames).map(([k,v])=>`<button onclick="tab('${k}')" id="t-${k}">${v}</button>`).join("");
+  tab("dashboard");
+}
+function tab(k){
+  document.querySelectorAll(".adminpanel").forEach(x=>x.classList.remove("active"));
+  $("p-"+k).classList.add("active");
+  document.querySelectorAll(".adminnav button").forEach(x=>x.classList.remove("active"));
+  $("t-"+k).classList.add("active");
+}
+function adminRender(){
+  if(!isAdmin)return;
+  tabs();$("statProducts").textContent=products.length;
+  $("adminProducts").innerHTML=products.map(p=>`<div class="cartline"><span><b>${esc(p.name)}</b> · ₹${money(p)} · stock ${Number(p.stock||0)}</span><button onclick="editProduct('${esc(p.id)}')">Edit</button><button onclick="delProduct('${esc(p.id)}')">Delete</button></div>`).join("")||"No products yet.";
+  $("storeTitle").value=settings.title;$("bannerTitle").value=settings.heroTitle;$("bannerText").value=settings.heroText;
+  $("logoUrl").value=settings.logo;$("bannerUrl").value=settings.banner;
+  $("upi").value=settings.upi;$("phone").value=settings.phone;$("storeAddress").value=settings.address;
+}
+function loadOrders(){
+  if(!isAdmin)return;if(stopOrders)stopOrders();
+  stopOrders=onSnapshot(query(collection(db,"orders"),orderBy("createdAt","desc")),snap=>{
+    orders=snap.docs.map(d=>({id:d.id,...d.data()}));$("statOrders").textContent=orders.length;renderOrders();
+  },err=>{$("orders").textContent="Orders load नहीं हुए: "+err.message;});
+}
+function renderOrders(){
+  $("orders").innerHTML=orders.map(o=>`<div class="card pad"><b>${esc(o.id)} · ${esc(o.name)}</b><p>${esc(o.phone)} · ${esc(o.address)}</p><p>${(o.items||[]).map(x=>esc(x.name)+" × "+Number(x.qty)+" = ₹"+Number(x.amount)).join("<br>")}<br>Total ₹${Number(o.total||0)}</p><select onchange="orderStatus('${esc(o.id)}',this.value)">${["Pending","Confirmed","Shipped","Delivered","Cancelled"].map(s=>`<option ${s===o.status?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")||"No orders yet.";
+}
+async function saveProduct(event){
+  event.preventDefault();
+  try{
+    requireAdmin();
+    const id=$("editId").value||("P"+Date.now());
+    let img=$("prodImg").value.trim();const file=$("prodFile").files[0];
+    if(file){const storageRef=ref(storage,"products/"+id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_"));await uploadBytes(storageRef,file);img=await getDownloadURL(storageRef);}
+    const product={name:$("prodName").value.trim(),cat:$("prodCat").value.trim(),price:Number($("prodPrice").value),sale:$("prodSale").value?Number($("prodSale").value):null,stock:Number($("prodStock").value||0),img,desc:$("prodDesc").value.trim(),updatedAt:serverTimestamp()};
+    if(!product.name||!product.cat)throw new Error("Name और category भरें।");
+    if(!$("editId").value)product.createdAt=serverTimestamp();
+    await setDoc(doc(db,"products",id),product,{merge:true});resetProduct();alert("Product publish हो गया।");
+  }catch(e){alert("Product save नहीं हुआ: "+e.message);}
+}
+function editProduct(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  $("editId").value=p.id;$("prodName").value=p.name||"";$("prodCat").value=p.cat||"";
+  $("prodPrice").value=p.price??"";$("prodSale").value=p.sale??"";$("prodStock").value=p.stock??0;
+  $("prodImg").value=p.img||"";$("prodDesc").value=p.desc||"";tab("products");$("productForm").scrollIntoView();
+}
+async function delProduct(id){
+  if(!confirm("क्या यह product सभी visitors के लिए delete करना है?"))return;
+  try{requireAdmin();await deleteDoc(doc(db,"products",id));}catch(e){alert(e.message);}
+}
+function resetProduct(){$("productForm").reset();$("editId").value="";$("prodStock").value=1;}
+async function orderStatus(id,status){
+  try{requireAdmin();await setDoc(doc(db,"orders",id),{status},{merge:true});}
+  catch(e){alert("Status update नहीं हुआ: "+e.message);}
+}
+async function saveBrand(){
+  try{
+    requireAdmin();
+    const s={...settings,title:$("storeTitle").value.trim(),heroTitle:$("bannerTitle").value.trim(),heroText:$("bannerText").value.trim(),logo:$("logoUrl").value.trim(),banner:$("bannerUrl").value.trim()};
+    const logoFile=$("logoFile").files[0],bannerFile=$("bannerFile").files[0];
+    if(logoFile){const r=ref(storage,"brand/logo_"+Date.now());await uploadBytes(r,logoFile);s.logo=await getDownloadURL(r);}
+    if(bannerFile){const r=ref(storage,"brand/banner_"+Date.now());await uploadBytes(r,bannerFile);s.banner=await getDownloadURL(r);}
+    await setDoc(doc(db,"site","settings"),s,{merge:true});settings=s;render();alert("Brand settings save हो गईं।");
+  }catch(e){alert("Brand settings save नहीं हुईं: "+e.message);}
+}
+async function saveSettings(){
+  try{
+    requireAdmin();
+    settings={...settings,upi:$("upi").value.trim(),phone:$("phone").value.trim(),address:$("storeAddress").value.trim()};
+    await setDoc(doc(db,"site","settings"),settings,{merge:true});render();alert("Settings save हो गईं।");
+  }catch(e){alert("Settings save नहीं हुईं: "+e.message);}
+}
+async function changePassword(){
+  try{
+    requireAdmin();const password=$("newPassword").value;
+    if(password.length<6)throw new Error("Password कम से कम 6 characters का होना चाहिए।");
+    await updatePassword(auth.currentUser,password);$("newPassword").value="";alert("Admin password बदल गया।");
+  }catch(e){alert("Password change नहीं हुआ: "+e.message+" (कभी-कभी Firebase दोबारा login मांगता है।)");}
+}
+function addCart(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});
+  render();alert("Cart में जोड़ दिया गया।");
+}
+function showCart(){
+  $("cart").innerHTML=cart.map(x=>{const p=products.find(y=>y.id===x.id);return p?`<div class="cartline"><span>${esc(p.name)} × ${x.qty}</span><b>₹${money(p)*x.qty}</b><button onclick="removeCart('${esc(x.id)}')">Remove</button></div>`:"";}).join("")||"Cart is empty";
+  $("cartdlg").showModal();
+}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);showCart();render();}
+function closeCart(){$("cartdlg").close();}
+async function checkout(){
+  if(!cart.length){alert("Cart is empty");return;}
+  const name=$("custName").value.trim(),phone=$("custPhone").value.trim(),address=$("custAddress").value.trim();
+  if(!name||!phone||!address){alert("कृपया नाम, फोन और पता भरें।");return;}
+  const items=cart.map(x=>{const p=products.find(y=>y.id===x.id);return{name:p?.name||"Item",qty:x.qty,amount:money(p)*x.qty};});
+  const total=items.reduce((sum,x)=>sum+x.amount,0);
+  try{
+    const order={name,phone,address,items,total,status:"Pending",createdAt:serverTimestamp()};
+    const orderDoc=await addDoc(collection(db,"orders"),order);
+    cart=[];render();closeCart();
+    const message=`Grace Imitation Jewellery Order\n${orderDoc.id}\n${items.map(x=>`${x.name} x ${x.qty} = ₹${x.amount}`).join("\n")}\nTotal: ₹${total}\nName: ${name}\nPhone: ${phone}\nAddress: ${address}`;
+    window.open("https://wa.me/"+settings.phone.replace(/\D/g,"")+"?text="+encodeURIComponent(message),"_blank");
+    alert("Order submit हो गया।");
+  }catch(e){alert("Order submit नहीं हुआ: "+e.message);}
+}
 Object.assign(window,{render,openAdmin,closeAdmin,login,logout,tab,saveProduct,resetProduct,editProduct,delProduct,orderStatus,saveBrand,saveSettings,changePassword,addCart,showCart,removeCart,closeCart,checkout});
-$('storeTitle').value=settings.title;
-if(firebaseConfig.apiKey==="PASTE_API_KEY"||firebaseConfig.projectId==="PASTE_PROJECT_ID"){document.getElementById('products').innerHTML='<p class="notice">Firebase configuration भरना बाकी है। ZIP के README में दिए steps follow करें।</p>';}
-else {subscribe();loadSettings()}
-</script></body></html>
+
+subscribeProducts();
+loadSettings();
+</script>
+</body>
+</html>
