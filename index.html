@@ -143,7 +143,7 @@ dialog::backdrop{background:#0008}.adminnav{display:flex;gap:8px;flex-wrap:wrap;
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,updatePassword} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
 import {getFirestore,collection,doc,getDoc,setDoc,deleteDoc,addDoc,query,orderBy,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-import {getStorage,ref,uploadBytes,getDownloadURL} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-storage.js";
+
 
 const firebaseConfig = {
   apiKey: "AIzaSyD5ENu9vwalGY72kNOQOEenZpJGVAi07us",
@@ -159,7 +159,22 @@ const ADMIN_UID = "GKOA2rQZOjXLCLwEvjDUXbJGm5u1";
 const app=initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getFirestore(app);
-const storage=getStorage(app);
+// Cloudinary free image hosting. Configure these two values to enable uploads.
+const CLOUDINARY_CLOUD_NAME = "rahmtduw";
+const CLOUDINARY_UPLOAD_PRESET = "Grace_product";
+async function uploadImage(file, folder){
+  if(CLOUDINARY_CLOUD_NAME==="YOUR_CLOUD_NAME" || CLOUDINARY_UPLOAD_PRESET==="YOUR_UNSIGNED_UPLOAD_PRESET"){
+    throw new Error("Cloudinary Cloud Name और Unsigned Upload Preset सेट करना बाकी है।");
+  }
+  const data=new FormData();
+  data.append("file",file);
+  data.append("upload_preset",CLOUDINARY_UPLOAD_PRESET);
+  data.append("folder",folder);
+  const response=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/image/upload`,{method:"POST",body:data});
+  const result=await response.json();
+  if(!response.ok)throw new Error(result.error?.message||"Cloudinary upload failed");
+  return result.secure_url;
+}
 const $=id=>document.getElementById(id);
 
 let products=[],orders=[],cart=[],isAdmin=false,stopProducts=null,stopOrders=null;
@@ -264,7 +279,7 @@ async function saveProduct(event){
     requireAdmin();
     const id=$("editId").value||("P"+Date.now());
     let img=$("prodImg").value.trim();const file=$("prodFile").files[0];
-    if(file){const storageRef=ref(storage,"products/"+id+"/"+Date.now()+"_"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_"));await uploadBytes(storageRef,file);img=await getDownloadURL(storageRef);}
+    if(file){if(!file.type.startsWith("image/"))throw new Error("कृपया image file चुनें।");if(file.size>5*1024*1024)throw new Error("Photo 5 MB से छोटी रखें।");img=await uploadImage(file,"grace/products");}
     const product={name:$("prodName").value.trim(),cat:$("prodCat").value.trim(),price:Number($("prodPrice").value),sale:$("prodSale").value?Number($("prodSale").value):null,stock:Number($("prodStock").value||0),img,desc:$("prodDesc").value.trim(),updatedAt:serverTimestamp()};
     if(!product.name||!product.cat)throw new Error("Name और category भरें।");
     if(!$("editId").value)product.createdAt=serverTimestamp();
@@ -291,8 +306,8 @@ async function saveBrand(){
     requireAdmin();
     const s={...settings,title:$("storeTitle").value.trim(),heroTitle:$("bannerTitle").value.trim(),heroText:$("bannerText").value.trim(),logo:$("logoUrl").value.trim(),banner:$("bannerUrl").value.trim()};
     const logoFile=$("logoFile").files[0],bannerFile=$("bannerFile").files[0];
-    if(logoFile){const r=ref(storage,"brand/logo_"+Date.now());await uploadBytes(r,logoFile);s.logo=await getDownloadURL(r);}
-    if(bannerFile){const r=ref(storage,"brand/banner_"+Date.now());await uploadBytes(r,bannerFile);s.banner=await getDownloadURL(r);}
+    if(logoFile){if(!logoFile.type.startsWith("image/"))throw new Error("Logo image चुनें।");s.logo=await uploadImage(logoFile,"grace/brand");}
+    if(bannerFile){if(!bannerFile.type.startsWith("image/"))throw new Error("Banner image चुनें।");s.banner=await uploadImage(bannerFile,"grace/brand");}
     await setDoc(doc(db,"site","settings"),s,{merge:true});settings=s;render();alert("Brand settings save हो गईं।");
   }catch(e){alert("Brand settings save नहीं हुईं: "+e.message);}
 }
